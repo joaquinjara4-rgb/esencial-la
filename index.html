@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Esencial.la | Carta de Servicios y Precios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde-oscuro: #183629;
+      --verde-medio: #244C3B;
+      --dorado: #C5A059;
+      --dorado-suave: #E6D3A8;
+      --crema: #FAF8F4;
+      --blanco: #FFFFFF;
+      --texto: #2A332E;
+      --texto-suave: #68756E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--crema);
+      color: var(--texto);
+      line-height: 1.5;
+      padding-bottom: 90px;
+    }
+
+    /* Encabezado con el color del logo */
+    header {
+      background-color: var(--verde-oscuro);
+      text-align: center;
+      padding: 28px 20px 24px;
+      border-bottom: 3px solid var(--dorado);
+    }
+
+    .logo-img {
+      width: 170px;
+      height: 170px;
+      object-fit: contain;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+
+    .subtitulo {
+      color: var(--dorado-suave);
+      font-size: 0.78rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    /* Barra de navegación fija y deslizable */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(250, 248, 244, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+      padding: 12px 14px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    nav a {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--verde-oscuro);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      margin-right: 6px;
+      border-radius: 20px;
+      border: 1px solid rgba(24, 54, 41, 0.2);
+      background-color: var(--blanco);
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:active {
+      background-color: var(--verde-oscuro);
+      color: var(--dorado-suave);
+      border-color: var(--verde-oscuro);
+    }
+
+    /* Contenedor principal */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    section {
+      margin-bottom: 34px;
+      scroll-margin-top: 72px;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      color: var(--verde-oscuro);
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--dorado);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .lista-servicios {
+      background-color: var(--blanco);
+      border-radius: 14px;
+      padding: 6px 16px;
+      box-shadow: 0 4px 16px rgba(24, 54, 41, 0.05);
+      border: 1px solid rgba(197, 160, 89, 0.18);
+    }
+
+    .servicio {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #EFECE6;
+    }
+
+    .servicio:last-child {
+      border-bottom: none;
+    }
+
+    .servicio-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .servicio-nombre {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--texto);
+    }
+
+    .servicio-tiempo {
+      font-size: 0.76rem;
+      color: var(--texto-suave);
+    }
+
+    .servicio-precio {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--verde-oscuro);
+      white-space: nowrap;
+      background-color: #F4EFE4;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(197, 160, 89, 0.3);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.8rem;
+      color: var(--texto-suave);
+    }
+
+    /* Botón circular flotante de Instagram */
+    .btn-instagram {
+      position: fixed;
+      bottom: 22px;
+      right: 20px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: var(--verde-oscuro);
+      color: var(--dorado-suave);
+      border: 2px solid var(--dorado);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(24, 54, 41, 0.35);
+      z-index: 200;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-instagram:hover {
+      transform: scale(1.07);
+      background-color: var(--verde-medio);
+    }
+
+    .btn-instagram svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+    
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="logo.png" alt="Logo Esencial.la Estética y Peluquería" class="logo-img">
+    <p class="subtitulo">Carta de Servicios y Precios</p>
+  </header>
+
+  <nav>
+    <a href="#cosmetica">Cosmética natural</a>
+    <a href="#manicura">Manicura y pedicura</a>
+    <a href="#masoterapia">Masoterapia</a>
+    <a href="#faciales">Faciales</a>
+    <a href="#belleza">Belleza</a>
+    <a href="#capilares">Capilares</a>
+    <a href="#peluqueria">Peluquería</a>
+    <a href="#depilacion">Depilación</a>
+    <a href="#otros">Otros</a>
+  </nav>
+
+  <main>
+
+    <!-- COSMÉTICA NATURAL -->
+    <section id="cosmetica">
+      <h2>Cosmética natural</h2>
+      <div class="lista-servicios">
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Balayage sin deco largo</span><span class="servicio-tiempo">180 min</span></div><span class="servicio-precio">$48.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Balayage sin deco mediano</span><span class="servicio-tiempo">180 min</span></div><span class="servicio-precio">$45.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Botox orgánico corto</span><span class="servicio-tiempo">120 min</span></div><span class="servicio-precio">$25.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Botox orgánico mediano</span><span class="servicio-tiempo">120 min</span></div><span class="servicio-precio">$30.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Botox orgánico largo</span><span class="servicio-tiempo">180 min</span></div><span class="servicio-precio">$35.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Crema antienvejecimiento</span><span class="servicio-tiempo">5 min</span></div><span class="servicio-precio">$6.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Crema antimanchas</span><span class="servicio-tiempo">5 min</span></div><span class="servicio-precio">$6.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Roll-on aceites esenciales (distintas necesidades)</span><span class="servicio-tiempo">5 min</span></div><span class="servicio-precio">$10.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Serum anticaída y fortalecedor</span><span class="servicio-tiempo">5 min</span></div><span class="servicio-precio">$9.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Serum antimanchas</span><span class="servicio-tiempo">5 min</span></div><span class="servicio-precio">$9.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Serum crecimiento y fortalecedor de pestañas</span><span class="servicio-tiempo">5 min</span></div><span class="servicio-precio">$9.990</span></div>
+      </div>
+    </section>
+
+    <!-- MANICURA Y PEDICURA -->
+    <section id="manicura">
+      <h2>Manicura y pedicura</h2>
+      <div class="lista-servicios">
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Baño de parafina manos</span><span class="servicio-tiempo">30 min</span></div><span class="servicio-precio">$10.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Baño de parafina manos + exfoliación</span><span class="servicio-tiempo">30 min</span></div><span class="servicio-precio">$12.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Baño de parafina manos + exfoliación + esmaltado</span><span class="servicio-tiempo">120 min</span></div><span class="servicio-precio">$20.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Esmaltado francés o baby boomer</span><span class="servicio-tiempo">90 min</span></div><span class="servicio-precio">$16.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Esmaltado permanente + Base Rubber</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$15.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Esmaltado permanente</span><span class="servicio-tiempo">90 min</span></div><span class="servicio-precio">$12.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Esmaltado tradicional</span><span class="servicio-tiempo">30 min</span></div><span class="servicio-precio">$6.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Pedicura con esmaltado tradicional</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$20.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Pedicura spa</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$25.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Retiro esmaltado</span><span class="servicio-tiempo">30 min</span></div><span class="servicio-precio">$3.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Retiro esmaltado de otro salón</span><span class="servicio-tiempo">30 min</span></div><span class="servicio-precio">$5.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Uñas poligel normal</span><span class="servicio-tiempo">160 min</span></div><span class="servicio-precio">$20.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Uñas poligel medias</span><span class="servicio-tiempo">160 min</span></div><span class="servicio-precio">$22.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Uñas poligel largas</span><span class="servicio-tiempo">160 min</span></div><span class="servicio-precio">$24.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Uñas softgel normal</span><span class="servicio-tiempo">160 min</span></div><span class="servicio-precio">$14.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Uñas softgel medias</span><span class="servicio-tiempo">160 min</span></div><span class="servicio-precio">$18.990</span></div>
+      </div>
+    </section>
+
+    <!-- MASOTERAPIA -->
+    <section id="masoterapia">
+      <h2>Masoterapia</h2>
+      <div class="lista-servicios">
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Masaje de relajación adulto</span><span class="servicio-tiempo">45 min</span></div><span class="servicio-precio">$24.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Masaje de relajación niño</span><span class="servicio-tiempo">45 min</span></div><span class="servicio-precio">$14.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Masaje drenaje linfático</span><span class="servicio-tiempo">45 min</span></div><span class="servicio-precio">$22.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Masaje manual con corriente galvánica</span><span class="servicio-tiempo">45 min</span></div><span class="servicio-precio">$179.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Masaje reductivo abdomen con wellspa</span><span class="servicio-tiempo">45 min</span></div><span class="servicio-precio">$179.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Masaje reductivo completo con corriente galvánica</span><span class="servicio-tiempo">45 min</span></div><span class="servicio-precio">$179.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Reflexología aromatouch</span><span class="servicio-tiempo">45 min</span></div><span class="servicio-precio">$14.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Tratamiento anticelulitis con corriente galvánica</span><span class="servicio-tiempo">45 min</span></div><span class="servicio-precio">$119.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Tratamiento anticelulitis con corriente galvánica</span><span class="servicio-tiempo">45 min</span></div><span class="servicio-precio">$89.990</span></div>
+      </div>
+    </section>
+
+    <!-- TRATAMIENTOS FACIALES -->
+    <section id="faciales">
+      <h2>Tratamientos Faciales</h2>
+      <div class="lista-servicios">
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Limpieza facial</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$19.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Limpieza facial corriente galvánica + yoga facial</span><span class="servicio-tiempo">45 min</span></div><span class="servicio-precio">$29.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Tratamiento antiage (arrugas, líneas de expresión, papada)</span><span class="servicio-tiempo">45 min</span></div><span class="servicio-precio">$99.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Tratamiento antiage (arrugas, líneas de expresión, papada)</span><span class="servicio-tiempo">45 min</span></div><span class="servicio-precio">$121.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Tratamiento de hidratación + efecto lifting</span><span class="servicio-tiempo">45 min</span></div><span class="servicio-precio">$29.990</span></div>
+      </div>
+    </section>
+
+    <!-- TRATAMIENTOS DE BELLEZA -->
+    <section id="belleza">
+      <h2>Tratamientos de belleza</h2>
+      <div class="lista-servicios">
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Extensión de pestañas</span><span class="servicio-tiempo">120 min</span></div><span class="servicio-precio">$24.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Lifting de pestañas</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$19.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Microblading (pigmentación cejas pelo a pelo)</span><span class="servicio-tiempo">180 min</span></div><span class="servicio-precio">$79.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Microlips</span><span class="servicio-tiempo">180 min</span></div><span class="servicio-precio">$79.990</span></div>
+      </div>
+    </section>
+
+    <!-- TRATAMIENTOS CAPILARES -->
+    <section id="capilares">
+      <h2>Tratamientos capilares</h2>
+      <div class="lista-servicios">
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Barrido de color corto</span><span class="servicio-tiempo">120 min</span></div><span class="servicio-precio">$24.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Barrido de color medio</span><span class="servicio-tiempo">120 min</span></div><span class="servicio-precio">$34.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Barrido de color largo</span><span class="servicio-tiempo">180 min</span></div><span class="servicio-precio">$44.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Masaje capilar craneal (Hombre y Mujer)</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$18.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Masaje reestructurante con ampolla</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$19.990</span></div>
+      </div>
+    </section>
+
+    <!-- PELUQUERÍA -->
+    <section id="peluqueria">
+      <h2>Peluquería</h2>
+      <div class="lista-servicios">
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Alisado progresivo botánico corto</span><span class="servicio-tiempo">180 min</span></div><span class="servicio-precio">$45.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Alisado progresivo botánico mediano</span><span class="servicio-tiempo">180 min</span></div><span class="servicio-precio">$55.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Alisado progresivo botánico largo</span><span class="servicio-tiempo">180 min</span></div><span class="servicio-precio">$65.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Aplicación de tintura corto</span><span class="servicio-tiempo">90 min</span></div><span class="servicio-precio">$26.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Aplicación de tintura mediano</span><span class="servicio-tiempo">90 min</span></div><span class="servicio-precio">$34.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Aplicación de tintura largo</span><span class="servicio-tiempo">90 min</span></div><span class="servicio-precio">$43.990</span></div>
+      </div>
+    </section>
+
+    <!-- DEPILACIÓN -->
+    <section id="depilacion">
+      <h2>Depilación</h2>
+      <div class="lista-servicios">
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Depilación axila</span><span class="servicio-tiempo">10 min</span></div><span class="servicio-precio">$4.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Depilación espalda</span><span class="servicio-tiempo">30 min</span></div><span class="servicio-precio">$15.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Depilación media pierna</span><span class="servicio-tiempo">20 min</span></div><span class="servicio-precio">$9.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Depilación rebaje bikini</span><span class="servicio-tiempo">10 min</span></div><span class="servicio-precio">$9.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Depilación bozo</span><span class="servicio-tiempo">15 min</span></div><span class="servicio-precio">$2.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Depilación brazos</span><span class="servicio-tiempo">20 min</span></div><span class="servicio-precio">$9.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Depilación facial</span><span class="servicio-tiempo">10 min</span></div><span class="servicio-precio">$9.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Depilación pierna completa</span><span class="servicio-tiempo">25 min</span></div><span class="servicio-precio">$15.990</span></div>
+      </div>
+    </section>
+
+    <!-- OTROS -->
+    <section id="otros">
+      <h2>Otros</h2>
+      <div class="lista-servicios">
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Aplicación color sin amoníaco</span><span class="servicio-tiempo">120 min</span></div><span class="servicio-precio">$32.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Aplicación henna</span><span class="servicio-tiempo">90 min</span></div><span class="servicio-precio">$25.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Aplicación tintura raíz</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$24.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Aplicación tintura tercera edad</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$15.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Balayage largo</span><span class="servicio-tiempo">180 min</span></div><span class="servicio-precio">$69.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Balayage mediano</span><span class="servicio-tiempo">90 min</span></div><span class="servicio-precio">$54.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Balayage sin deco corto</span><span class="servicio-tiempo">179 min</span></div><span class="servicio-precio">$35.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Baño de color</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$19.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Baño de color mediano</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$24.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Baño de color largo</span><span class="servicio-tiempo">80 min</span></div><span class="servicio-precio">$29.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Botox capilar</span><span class="servicio-tiempo">90 min</span></div><span class="servicio-precio">$19.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Botox capilar con shot de colágeno pelo medio</span><span class="servicio-tiempo">90 min</span></div><span class="servicio-precio">$40.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Botox capilar con shot de colágeno pelo largo</span><span class="servicio-tiempo">90 min</span></div><span class="servicio-precio">$50.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Botox capilar con shot de colágeno pelo extra largo</span><span class="servicio-tiempo">120 min</span></div><span class="servicio-precio">$60.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Botox orgánico cabello corto</span><span class="servicio-tiempo">120 min</span></div><span class="servicio-precio">$25.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Corte bebé</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$8.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Corte bordado</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$14.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Corte estudiante</span><span class="servicio-tiempo">30 min</span></div><span class="servicio-precio">$8.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Corte flequillo coreano</span><span class="servicio-tiempo">15 min</span></div><span class="servicio-precio">$5.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Corte mujer</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$14.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Corte tercera edad</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$10.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Corte varón</span><span class="servicio-tiempo">30 min</span></div><span class="servicio-precio">$12.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Corte rizos largo</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$20.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Depilación facial</span><span class="servicio-tiempo">30 min</span></div><span class="servicio-precio">$10.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Esmaltado permanente</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$12.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Garantía rizos</span><span class="servicio-tiempo">90 min</span></div><span class="servicio-precio">$10.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Lavado</span><span class="servicio-tiempo">30 min</span></div><span class="servicio-precio">$5.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Lavado + brushing</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$12.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Lavado + peinado</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$14.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Peinado novia</span><span class="servicio-tiempo">90 min</span></div><span class="servicio-precio">$25.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Peinado simple o trenza</span><span class="servicio-tiempo">30 min</span></div><span class="servicio-precio">$14.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Retoque raíz</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$16.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Retoque solo contorno</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$13.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Rizos permanente corto</span><span class="servicio-tiempo">180 min</span></div><span class="servicio-precio">$39.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Rizos permanente mediano</span><span class="servicio-tiempo">180 min</span></div><span class="servicio-precio">$59.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Rizos permanente largo</span><span class="servicio-tiempo">180 min</span></div><span class="servicio-precio">$69.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Visos corto</span><span class="servicio-tiempo">180 min</span></div><span class="servicio-precio">$45.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Visos mediano</span><span class="servicio-tiempo">180 min</span></div><span class="servicio-precio">$49.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Visos largo</span><span class="servicio-tiempo">180 min</span></div><span class="servicio-precio">$69.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Limpieza facial y espalda</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$24.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Maquillaje</span><span class="servicio-tiempo">20 min</span></div><span class="servicio-precio">$14.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Masaje bruxismo</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$19.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Masaje descontracturante</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$24.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Mechitas fantasía</span><span class="servicio-tiempo">120 min</span></div><span class="servicio-precio">$25.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Pedicura con esmaltado permanente</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$25.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Peinado</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$15.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Perfilación cejas</span><span class="servicio-tiempo">30 min</span></div><span class="servicio-precio">$7.000</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Promo masaje bruxismo</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$12.990</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Prueba de peinado y maquillaje</span><span class="servicio-tiempo">120 min</span></div><span class="servicio-precio">$0</span></div>
+        <div class="servicio"><div class="servicio-info"><span class="servicio-nombre">Retoque de extensión</span><span class="servicio-tiempo">60 min</span></div><span class="servicio-precio">$10.000</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Esencial.la · Estética y Peluquería
+  </footer>
+
+ <!-- Botón flotante de Instagram -->
+  <a href="https://www.instagram.com/esencial.la/" target="_blank" rel="noopener noreferrer" class="btn-instagram" aria-label="Seguir en Instagram">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </svg>
+  </a>
+
+</body>
+</html>
